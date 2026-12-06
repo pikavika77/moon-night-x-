@@ -2390,3 +2390,33 @@ Allow: /image/
 
 Sitemap: ${Me.domain}/sitemap.xml
 `,d=c(),g=p=>{navigator.clipboard.writeText(p),o(!0),setTimeout(()=>o(!1),2e3)};return m.jsxs("div",{className:"max-w-4xl mx-auto px-4 py-8 space-y-6 text-zinc-300",children:[m.jsx(Bs,{seo:{title:"Sitemap & Robots.txt | Moon Light X",description:"XML sitemap and robots.txt index for Moon Light X adult platform."}}),m.jsxs("button",{onClick:()=>n({type:"home"}),className:"flex items-center gap-2 text-xs font-semibold text-rose-400 hover:underline cursor-pointer",children:[m.jsx(Zo,{className:"h-4 w-4"}),m.jsx("span",{children:"Back to Main Gallery"})]}),m.jsxs("div",{className:"space-y-2 border-b border-zinc-800 pb-4",children:[m.jsxs("div",{className:"flex items-center gap-2 text-rose-500 font-bold text-xs uppercase tracking-wider",children:[m.jsx(dN,{className:"h-4 w-4"}),m.jsx("span",{children:"Search Engine Optimization Engine"})]}),m.jsx("h1",{className:"text-2xl font-extrabold text-white",children:"XML Sitemap & Robots.txt Tools"})]}),m.jsxs("div",{className:"flex items-center gap-2 border-b border-zinc-800 pb-3 text-xs",children:[m.jsx("button",{onClick:()=>s("sitemap"),className:`px-4 py-2 rounded-xl font-bold cursor-pointer ${e==="sitemap"?"bg-rose-600 text-white":"bg-zinc-900 text-zinc-400"}`,children:"sitemap.xml"}),m.jsx("button",{onClick:()=>s("robots"),className:`px-4 py-2 rounded-xl font-bold cursor-pointer ${e==="robots"?"bg-rose-600 text-white":"bg-zinc-900 text-zinc-400"}`,children:"robots.txt"})]}),m.jsxs("div",{className:"rounded-2xl border border-zinc-800 bg-zinc-950 p-4 space-y-3",children:[m.jsxs("div",{className:"flex items-center justify-between text-xs text-zinc-400",children:[m.jsx("span",{className:"font-mono text-rose-400 font-semibold",children:e==="sitemap"?"/sitemap.xml":"/robots.txt"}),m.jsxs("button",{onClick:()=>g(e==="sitemap"?d:u),className:"flex items-center gap-1 bg-zinc-900 px-3 py-1.5 rounded-lg text-zinc-200 hover:text-white hover:bg-zinc-800 cursor-pointer",children:[a?m.jsx(Ef,{className:"h-3.5 w-3.5 text-emerald-400"}):m.jsx(fN,{className:"h-3.5 w-3.5"}),m.jsx("span",{children:a?"Copied":"Copy Output"})]})]}),m.jsx("pre",{className:"p-4 rounded-xl bg-black border border-zinc-900 text-[11px] font-mono text-emerald-400 overflow-x-auto max-h-[500px]",children:e==="sitemap"?d:u})]})]})};function rj(){const[n,e]=z.useState(()=>true),[s,a]=z.useState(()=>localStorage.getItem("mlx_theme")||"dark"),[o,c]=z.useState({type:"home"}),[u,d]=z.useState(""),[g,p]=z.useState(!1),[v,x]=z.useState(()=>{try{const R=localStorage.getItem("mlx_favorites");return R?JSON.parse(R):[]}catch{return[]}}),[b,w]=z.useState(!1);z.useEffect(()=>{try{localStorage.setItem("mlx_theme",s),s==="light"?document.documentElement.classList.add("light-mode"):document.documentElement.classList.remove("light-mode")}catch(R){console.error("Failed to save theme setting:",R)}},[s]);const S=z.useCallback(()=>{a(R=>R==="dark"?"light":"dark")},[]);z.useEffect(()=>{try{localStorage.setItem("mlx_favorites",JSON.stringify(v))}catch(R){console.error("Failed to save favorites to localStorage:",R)}},[v]);const N=z.useCallback(R=>{x(H=>H.some(ie=>ie.id===R.id)?H.filter(ie=>ie.id!==R.id):[...H,R])},[]),M=z.useCallback(R=>{x(H=>H.filter($=>$.id!==R))},[]);z.useEffect(()=>{const R=H=>H.preventDefault();return document.addEventListener("contextmenu",R),document.addEventListener("copy",R),document.addEventListener("cut",R),document.addEventListener("dragstart",R),()=>{document.removeEventListener("contextmenu",R),document.removeEventListener("copy",R),document.removeEventListener("cut",R),document.removeEventListener("dragstart",R)}},[]);const P=z.useCallback((R,H=!0)=>{c(R),window.scrollTo({top:0,behavior:"instant"}),H&&window.history.pushState({route:R},"")},[]);return z.useEffect(()=>{window.history.replaceState({route:{type:"home"}},"");const R=H=>{H.state&&H.state.route?c(H.state.route):c({type:"home"}),window.scrollTo({top:0,behavior:"instant"})};return window.addEventListener("popstate",R),()=>window.removeEventListener("popstate",R)},[]),m.jsxs("div",{className:"min-h-screen bg-[#050505] text-zinc-100 font-sans selection:bg-[#E02424] selection:text-white flex flex-col justify-between",children:[o.type==="instagram"?m.jsx("main",{className:"flex-1",children:m.jsx(ij,{onNavigate:P})}):m.jsxs(m.Fragment,{children:[m.jsx(CN,{currentRoute:o,onNavigate:P,searchQuery:u,onSearchChange:d,favoriteCount:v.length,onOpenFavorites:()=>w(!0),theme:s,onToggleTheme:S,onOpenSearch:()=>p(!0)}),m.jsxs("main",{className:"flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6",children:[o.type==="home"&&m.jsx(JR,{onNavigate:P,favorites:v,onToggleFavorite:N,searchQuery:u}),o.type==="category"&&m.jsx(ej,{categoryId:o.categoryId,onNavigate:P,favorites:v,onToggleFavorite:N}),o.type==="image"&&m.jsx(nj,{slug:o.slug,onNavigate:P,favorites:v,onToggleFavorite:N}),o.type==="legal"&&m.jsx(sj,{tab:o.tab,onNavigate:P}),o.type==="sitemap"&&m.jsx(aj,{onNavigate:P})]}),m.jsx(NN,{onNavigate:P})]}),m.jsx(MN,{isOpen:b,onClose:()=>w(!1),favorites:v,onRemoveFavorite:M,onNavigate:P}),m.jsx(DN,{isOpen:g,onClose:()=>p(!1),searchQuery:u,onSearchChange:d,onNavigate:P})]})}uS.createRoot(document.getElementById("root")).render(m.jsx(z.StrictMode,{children:m.jsx(rj,{})}))})();
+
+// Remove Netlify Badge
+(function removeNetlifyBadge() {
+  function removeBadge() {
+    // All possible Netlify badge selectors
+    const selectors = [
+      '[data-netlify-badge]',
+      'a[href*="netlify.com"]',
+      'div[style*="netlify"]',
+      'iframe[src*="netlify"]',
+      '.netlify-badge',
+      '[id*="netlify"]'
+    ];
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => el.remove());
+    });
+  }
+  // Run on load
+  document.addEventListener('DOMContentLoaded', removeBadge);
+  window.addEventListener('load', removeBadge);
+  // Keep watching for dynamically injected badge
+  const observer = new MutationObserver(removeBadge);
+  observer.observe(document.body || document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+  // Extra safety - run after 1s and 3s
+  setTimeout(removeBadge, 1000);
+  setTimeout(removeBadge, 3000);
+})();
