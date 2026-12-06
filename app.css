@@ -6,4 +6,10 @@
 [class*="advertisement-label"],
 div:has(> button[title*="Adsterra"]) {
   display: none !important;
+
+/* Hide Netlify Badge */
+[data-netlify-badge],
+a[href*="netlify.com"][target="_blank"],
+div[style*="netlify"] {
+  display: none !important;
 }
