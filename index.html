@@ -1,6 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+/* Debug panel: URL ke end mein ?debug=1 lagao (sirf diagnosis ke liye) */
+(function(){
+  var on = /[?&]debug=1/.test(location.search);
+  var lines = [];
+  window.__dbg = function(m){ lines.push(new Date().toLocaleTimeString()+'  '+m); render(); };
+  var box;
+  function render(){
+    if(!on) return;
+    if(!box){
+      if(!document.body) return;
+      box=document.createElement('pre');
+      box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;margin:0;padding:8px;background:#ffeb3b;color:#000;font:11px/1.4 monospace;z-index:2147483647;white-space:pre-wrap;word-break:break-all';
+      document.body.appendChild(box);
+    }
+    box.textContent = lines.join('\n');
+  }
+  window.addEventListener('error',function(e){ window.__dbg('JS ERROR: '+(e.message||'')+' '+(e.filename||'').split('/').pop()+':'+e.lineno); });
+  window.addEventListener('unhandledrejection',function(e){ var r=e.reason||{}; window.__dbg('PROMISE ERROR: '+(r.code||'')+' '+(r.message||r)); });
+  window.addEventListener('DOMContentLoaded',render);
+  function report(tag){
+    var ids=['adsterra-top-leaderboard','adsterra-native-incontent','adsterra-sidebar-skyscraper'];
+    var out=ids.map(function(id){ var el=document.getElementById(id); return id.replace('adsterra-','')+': '+(el? ('slot found, iframes='+el.querySelectorAll('iframe').length+', children='+el.children.length) : 'NO SLOT IN PAGE'); });
+    var pop=document.querySelector('script[src*="profitableratecpmnetwork"],script[src*="highperformanceformat"]');
+    window.__dbg('['+tag+'] '+out.join(' | ')+' | adsterra script tag: '+(pop?'yes':'no'));
+    var a=window.__mlxAds||{};
+    window.__dbg('['+tag+'] ads lengths -> popunder:'+(a.popunder||'').length+' b728:'+(a.banner728||'').length+' b320:'+(a.banner320||'').length+' box300:'+(a.box300||'').length+' smart:'+(a.smart||'').length+' | clientId='+(window.__mlxClientId||'-'));
+  }
+  window.addEventListener('load',function(){ setTimeout(function(){report('3s');},3000); setTimeout(function(){report('8s');},8000); });
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moon Light X — Premium 18+ Adult Gallery</title>
@@ -405,10 +436,13 @@
         return true;
       }
 
+      /* Smart Link plain URL hota hai (script nahi) — raw text na dikhe isliye sirf HTML/script code inject karo */
+      function htmlOnly(c) { return (c && c.indexOf('<') !== -1) ? c : ''; }
+
       var SLOTS = [
         { id: 'adsterra-top-leaderboard',    code: ads.banner728 || '' },
         { id: 'adsterra-native-incontent',   code: ads.box300    || '' },
-        { id: 'adsterra-sidebar-skyscraper', code: ads.smart     || '' },
+        { id: 'adsterra-sidebar-skyscraper', code: htmlOnly(ads.smart) },
         { id: 'adsterra-mobile-sticky',      code: ads.banner320 || '' },
         { id: 'adsterra-bottom-footer',      code: ads.banner728 || '' }
       ];
@@ -536,18 +570,36 @@
         let clientId = null;
         let clientData = null;
 
-        /* Fetch client directly from `clients/${username}` node */
-        const clientSnap = await get(ref(db, 'clients/' + username));
-        if (clientSnap.exists()) {
-          clientData = clientSnap.val();
-          clientId = clientData.clientId || username;
-        } else {
-          /* Also check directly if username is clientId or has info node at clients/${username}/info */
-          const directInfoSnap = await get(ref(db, 'clients/' + username + '/info'));
-          if (directInfoSnap.exists()) {
-            clientData = directInfoSnap.val();
-            clientId = username;
+        /* Visitors logged-in nahi hote. Rules ke hisaab se clients/<username> ka root aur
+           info root sirf auth ke liye readable hain; public sirf info/profile, ads, hero,
+           images, categories hain. Isliye pehle public alias clients/<username>/info/profile padho. */
+        try {
+          const aliasSnap = await get(ref(db, 'clients/' + username + '/info/profile'));
+          if (aliasSnap.exists()) {
+            const a = aliasSnap.val() || {};
+            clientData = a;
+            clientId = a.clientId || username;
+            window.__dbg && window.__dbg('alias OK at clients/'+username+'/info/profile -> clientId='+clientId+' status='+a.status);
+          } else {
+            window.__dbg && window.__dbg('alias MISSING at clients/'+username+'/info/profile (Update Client dabaya?)');
           }
+        } catch (e) { console.warn('Public alias read failed:', e); window.__dbg && window.__dbg('alias READ ERROR: '+(e.code||e.message)); }
+
+        /* Fallback (sirf logged-in users ke liye chalega, jaise admin preview) */
+        if (!clientData) {
+          try {
+            const clientSnap = await get(ref(db, 'clients/' + username));
+            if (clientSnap.exists()) {
+              clientData = clientSnap.val();
+              clientId = clientData.clientId || username;
+            } else {
+              const directInfoSnap = await get(ref(db, 'clients/' + username + '/info'));
+              if (directInfoSnap.exists()) {
+                clientData = directInfoSnap.val();
+                clientId = username;
+              }
+            }
+          } catch (e) { /* permission denied for visitors — expected */ }
         }
 
         if (!clientData || clientData.status === 'deleted' || clientData.active === false) {
@@ -597,7 +649,8 @@
           try {
             const adsSnap = await get(ref(db, `clients/${cid}/info/ads`));
             if (adsSnap.exists()) ads = adsSnap.val();
-          } catch(e) {}
+            window.__dbg && window.__dbg('ads node clients/'+cid+'/info/ads exists='+adsSnap.exists()+(adsSnap.exists()?' keys='+Object.keys(ads).join(','):''));
+          } catch(e) { window.__dbg && window.__dbg('ads READ ERROR: '+(e.code||e.message)); }
           window.__mlxAds = {
             popunder:  ads.popunder  || clientData.adPopunder  || '',
             banner728: ads.banner728 || clientData.adBanner728 || '',
@@ -625,6 +678,7 @@
           window.__mlxSampleData  = [];
           window.__mlxFakeData    = false;
 
+          window.__dbg && window.__dbg('username='+username+' host='+location.host+' cid='+cid);
           try {
             localStorage.setItem('mnx_ads_' + cid, JSON.stringify(window.__mlxAds));
             localStorage.setItem('mnx_prof_' + cid, JSON.stringify(window.__mlxProfile));
