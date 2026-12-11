@@ -10,7 +10,7 @@
   var box;
   function render(){
     if(!on) return;
-    if(!box){
+    if(!box || !box.isConnected){
       if(!document.body) return;
       box=document.createElement('pre');
       box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;margin:0;padding:8px;background:#ffeb3b;color:#000;font:11px/1.4 monospace;z-index:2147483647;white-space:pre-wrap;word-break:break-all';
@@ -614,6 +614,11 @@
         This gallery is no longer available.
       </div>
     </div>`;
+          if (window.__dbg) {
+            window.__dbg('NOT FOUND for username="' + username + '" host=' + location.host);
+            window.__dbg('reason: ' + (!clientData ? 'clientData EMPTY -> public alias clients/' + username + '/info/profile nahi mila (naya index.html deploy hua? Update Client dabaya?)' : 'status=' + clientData.status + ' active=' + clientData.active));
+            window.__dbg('index.html version: alias-fix + debug (agar yeh line dikh rahi hai to naya index.html live hai)');
+          }
           return false;
         }
 
